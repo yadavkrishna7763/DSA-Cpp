@@ -1,6 +1,6 @@
 {
   "editor.inlineSuggest.enabled": false,
   "code-runner.executorMap": {
-    "cpp": "mkdir -p \"$dir/.build\" && g++ \"$dir/$fileName\" -o \"$dir/.build/$fileNameWithoutExt\" && \"$dir/.build/$fileNameWithoutExt\""
+    "cpp": "cd \"$workspaceRoot\" && mkdir -p .build && g++ -std=c++17 \"$fullFileName\" -o \".build/$fileNameWithoutExt\" && \".build/$fileNameWithoutExt\" < input.txt | tee output.txt"
   }
 }

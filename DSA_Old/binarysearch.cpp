@@ -1,49 +1,48 @@
-#include<iostream>
+#include <iostream>
+#include <fstream>
 using namespace std;
+void binary_search(int arr[], int n, int key, ostream& out)
+{
+    int low = 0;
+    int high = n - 1;
+
+    while (low <= high)
+
+    {
+        int mid = low + (high - low) / 2;
+        if (arr[mid] == key)
+        {
+            out << mid;
+            return;
+        }
+        else if (arr[mid] < key)
+        {
+            low = mid + 1;
+        }
+        else if (arr[mid] > key)
+        {
+            high = mid - 1;
+        }
+        
+    }
+    out << "element not found";
+}
 int main()
 {
+    int arr[] = {10, 20, 30, 40, 50, 60};
+    int n = sizeof(arr) / sizeof(arr[0]);
+    ofstream outputFile("output.txt");
 
-    int array[]={1,3,5,6,34,23,45,67,34};
-    int size=sizeof(array)/sizeof(array[0]);
-    int key=23;
-    for (int i=0;i<size;i++)
+    cout << "Searching in array..." << endl;
+    binary_search(arr, n, 30, cout);
+    cout << endl;
+
+    if (outputFile.is_open())
     {
-        
-        if(array[i]==key)
-        {
-            cout<<"element found at "<<i<<" "<<key;
-        }
-        else
-        {
-            cout<<"element not found.";
-        }
+        outputFile << "Searching in array..." << endl;
+        binary_search(arr, n, 30, outputFile);
+        outputFile << endl;
+        outputFile.close();
     }
-    
     return 0;
 }
-// #include<iostream>
-// using namespace std;
-// int main()
-// {
-//     int array[]={1,3,5,6,34,23,45,67,34};
-//     int size=sizeof(array)/sizeof(array[0]);
-//     int key=100; // Moved key outside the loop
-//     bool found = false; // Flag to check if the element is found
-
-//     for (int i=0;i<size;i++)
-//     {
-//         if(array[i]==key)
-//         {
-//             cout << "Element found at index " << i << endl;
-//             found = true;
-//             // If you only need to find the first occurrence, you can use `break;` here.
-//             // break;
-//         }
-//     }
-    
-//     if (!found) {
-//         cout << "Element not found." << endl;
-//     }
-
-//     return 0;
-// }

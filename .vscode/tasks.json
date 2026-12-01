@@ -3,12 +3,12 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "compile and run",
+            "label": "Run C++ with DSA-Cpp input/output",
             "type": "shell",
             "command": "bash",
             "args": [
                 "-c",
-                "set -o pipefail; g++ -std=c++17 \"${file}\" -o \"${fileDirname}/${fileBasenameNoExtension}\" && cd \"${fileDirname}\" && \"./${fileBasenameNoExtension}\" < input.txt | tee output.txt"
+                "set -o pipefail; mkdir -p \"${workspaceFolder}/.build\"; g++ -std=c++17 \"${file}\" -o \"${workspaceFolder}/.build/${fileBasenameNoExtension}\" && cd \"${workspaceFolder}\" && \"./.build/${fileBasenameNoExtension}\" < \"${workspaceFolder}/input.txt\" | tee \"${workspaceFolder}/output.txt\""
             ],
             "group": {
                 "kind": "build",
