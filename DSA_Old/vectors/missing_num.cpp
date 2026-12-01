@@ -1,13 +1,12 @@
 #include <iostream>
 #include <vector>
 #include <algorithm>
-using namespace std;
 
-int missing_num(vector<int> &arr)
+int missing_num(std::vector<int>& arr)
 {
-    int n = arr.size();
-    sort(arr.begin(), arr.end());
-    for (int i = 0; i < n; i++)
+    const int n = static_cast<int>(arr.size());
+    std::sort(arr.begin(), arr.end());
+    for (int i = 0; i < n; ++i)
     {
         if (arr[i] != i + 1)
         {
@@ -19,13 +18,13 @@ int missing_num(vector<int> &arr)
 int main()
 {
     int n;
-    cin >> n;
-    vector<int> arr(n);
-    for (int &num : arr)
+    std::cin >> n;
+    std::vector<int> arr(n);
+    for (int& num : arr)
     {
-        cin >> num;
+        std::cin >> num;
     }
 
-    cout << missing_num(arr);
+    std::cout << missing_num(arr);
     return 0;
 }
