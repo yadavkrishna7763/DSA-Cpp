@@ -1,25 +1,30 @@
 #include <iostream>
 #include <vector>
 using namespace std;
-int reverse(vector<int> &arr)
+
+void reverseArray(vector<int> &arr)
 {
-    int first = 0;
-   
-    int last =arr.size()-1 ;
-    while (first<last)
+    int left = 0;
+    int right = arr.size() - 1;
+    while (left < right)
     {
-        swap(arr[first], arr[last]);
-        first++;
-        last--;
+        swap(arr[left], arr[right]);
+        left++;
+        right--;
     }
-    return 0;
 }
-int main(){
-    vector<int> arr={1, 2, 3, 4, 5};
-    reverse(arr);
-    for(int i=0; i< arr.size(); i++)
+int main()
+{
+    vector<int> arr = {1, 2, 3, 4, 5};
+    int raj;
+    cin >> raj;
+    cout << raj << endl;
+    reverseArray(arr);
+
+    for (int x : arr)
     {
-        cout<< arr[i]<< endl;
+        cout << x << " "<< endl;
     }
 
+    return 0;
 }
